@@ -1,0 +1,14 @@
+# Port change for .github/workflows/main.yml
+# Apply from the 3.1.0 source root with: git apply -p1 04-ci-matrix.patch
+diff --git a/.github/workflows/main.yml b/.github/workflows/main.yml
+index 0177d5d..dac6baf
+--- a/.github/workflows/main.yml
++++ b/.github/workflows/main.yml
+@@ -54,6 +54,7 @@
+         fail-fast: false
+         matrix:
+           board:
++            # - { env: "ai-passport" }
+             - { env: "arduino-nesso-n1"           }
+             - { env: "m5stack-atoms3r"            }
+             - { env: "m5stack-cardputer"          }

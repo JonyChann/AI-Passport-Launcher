@@ -1,0 +1,62 @@
+# Port change for support_files/check_submodules.py
+# Apply from the 3.1.0 source root with: git apply -p1 03-check-submodules.patch
+diff --git a/support_files/check_submodules.py b/support_files/check_submodules.py
+index 3e4ea09..83c0ada
+--- a/support_files/check_submodules.py
++++ b/support_files/check_submodules.py
+@@ -1,6 +1,5 @@
+-import subprocess
+-from pathlib import Path
+ import sys
++from pathlib import Path
+ 
+ try:
+     Import("env")  # type: ignore
+@@ -12,24 +11,29 @@ if env is not None and env.get("PROJECT_DIR"):
+ else:
+     ROOT = Path(__file__).resolve().parent.parent
+ 
+-SUBMODULE_CMD = ["git", "submodule", "update", "--init", "--recursive"]
+-
+-
+-def run_command(cmd, cwd):
+-    result = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+-    if result.returncode != 0:
+-        print(f"Command failed: {' '.join(cmd)}")
+-        print(result.stdout)
+-        print(result.stderr)
+-        sys.exit(result.returncode)
+-    return result.stdout.strip()
++# The upstream script runs `git submodule update --init --recursive` here. This
++# checkout ships the submodules as plain vendored copies (lib/ArduinoJson,
++# lib/Arduino_GFX, lib/DisplayDrivers, lib/ESP32_Button, lib/SensorLib,
++# lib/XPowersLib), so only verify they are populated instead of shelling out to
++# git -- git cannot spawn its helper processes inside the build sandbox.
++SUBMODULES = [
++    "ArduinoJson",
++    "Arduino_GFX",
++    "DisplayDrivers",
++    "ESP32_Button",
++    "SensorLib",
++    "XPowersLib",
++]
+ 
++print("Checking vendored libraries...")
++missing = []
++for name in SUBMODULES:
++    path = ROOT / "lib" / name
++    if not path.is_dir() or not any(path.iterdir()):
++        missing.append(name)
+ 
+-print("Checking submodules...")
+-if not (ROOT / "lib" / "Arduino_GFX").exists():
+-    print("Submodules not checked out. Initializing...")
+-    run_command(SUBMODULE_CMD, ROOT)
++if missing:
++    print("WARNING: empty vendor libraries: " + ", ".join(missing))
++    print("Copy the upstream submodule contents into lib/<name> before building.")
+ else:
+-    print("Initializing missing submodules and updating existing ones...")
+-    run_command(SUBMODULE_CMD, ROOT)
+-print("Submodules are ready.")
++    print("Vendored libraries are ready.")

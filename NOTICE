@@ -1,0 +1,42 @@
+# NOTICE / THIRD-PARTY
+
+This repository is a fork of **M5 Launcher** that adds support for the FoloToy
+**AI Passport**. Nothing here is an official product of any vendor.
+
+## Upstream: M5 Launcher
+
+- Project: <https://github.com/bmorcelli/M5Stick-Launcher>
+- Version: **3.1.0** (tag `3.1.0`, commit `20f41f0`)
+- License: MIT, © 2023 shikarunochi (see `LICENSE`)
+- This fork keeps the upstream tree and applies the AI Passport port directly:
+  a new board environment in `boards/ai-passport/` plus source changes in
+  `src/display.cpp`, the root `platformio.ini` and
+  `.github/workflows/main.yml`. `git diff 20f41f0` shows the complete port
+  diff. The historical patch files are kept under
+  `tools/ai-passport/patches/` for reference.
+
+## Hardware vendor: FoloToy "AI Passport"
+
+- `firmware/original/` and `firmware/reference-surprise/` (if present) contain
+  read-backs of commercial device firmware, kept locally so the owner can
+  restore the unit. They are excluded from version control by `.gitignore` and
+  must not be redistributed without the vendor's permission.
+- The pin map in `boards/ai-passport/` was derived from the vendor firmware and
+  from measurements on the device. No vendor source code is copied here.
+
+## Third-party libraries (pulled by PlatformIO at build time)
+
+| Component | License |
+| --- | --- |
+| M5 Launcher 3.1.0 (upstream) | MIT |
+| LovyanGFX | FreeBSD / MIT-style |
+| ArduinoJson | MIT |
+| ESP32 Arduino core 4.x (`pioarduino` build) | LGPL-2.1 / Apache-2.0 |
+| AsyncTCP (bmorcelli fork) | LGPL-3.0 |
+| ESPAsyncWebServer (esphome fork) | LGPL-3.0 |
+
+## Firmware binaries in `firmware/launcher/`
+
+Built from upstream 3.1.0 plus this port with the repository toolchain. They are
+MIT-licensed like the upstream project and are provided as-is, without warranty
+of any kind.

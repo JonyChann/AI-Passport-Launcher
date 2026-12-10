@@ -1,0 +1,22 @@
+# AI Passport firmware checksums (SHA-256)
+# firmware/original/ and firmware/reference-surprise/ are local-only stock backups (gitignored).
+
+82d8b5f28d81f7330ca509b81650785622892e077a598c25b4cb3a4a14ed7209  firmware/launcher/bootloader-3.1.0.bin
+607d878ccf6fd6d85a4bc399adaf420a4054cd5c9cf6c034f576ffd1921e4d05  firmware/launcher/launcher-3.1.0.bin
+a1d4d5f55686237ff7f4ecc4bc6d337e44d5a3648ffe4e5941b3e8e7e495d8b1  firmware/launcher/launcher-3.1.0-merged.bin
+8c3bca3d9259bb8002b375aa58fa66bc8d4af986f6b623128a01a0ddb7906c16  firmware/launcher/legacy/launcher-3.0.0.bin
+82ab57029e836f6e8458f8e81a9ec5806fd58c75bab643908f4b4977ce4827fc  firmware/launcher/partitions-3.1.0.bin
+196108a73cdce83ea7e62ba23d6bfa8a760e78bd56d0cec12946353c4917c93a  firmware/original/ai-passport-full.bin
+a83eb26af9b2fa875c89672e9f8f4ee2270b02c3a3e3cd2ac5a67c2784b15a62  firmware/original/parts/00-bootloader.bin
+420931e3f5af072d899b5357c043fd9f283bf165fc9df6113b6d43d82b48a06d  firmware/original/parts/01-partition-table.bin
+1638a216ea7a17cc4eaa055ede860ebc20c945de809f8663384408bf60a7485d  firmware/original/parts/02-nvs.bin
+f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6  firmware/original/parts/03-phy_init.bin
+5ee24297156d1f04fb2e568e83e5cb0171a282d88827182270540eef7859095a  firmware/original/parts/04-app.bin
+1ca8f0d4cd04aa1f25d6398ea6ebecc687d22dd30ca50d3bc974af514e6e411a  firmware/original/parts/05-software.bin
+fafce2353ff906f61375967d58985867ccfecd9b4f1cd990f94a809d3ebabf17  firmware/reference-surprise/parts/00-bootloader.bin
+420931e3f5af072d899b5357c043fd9f283bf165fc9df6113b6d43d82b48a06d  firmware/reference-surprise/parts/01-partition-table.bin
+79e3db234146ff317c46bd1b64e6104dd1197b700b63012a94ad6b61262a7c1f  firmware/reference-surprise/parts/02-nvs.bin
+f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6  firmware/reference-surprise/parts/03-phy_init.bin
+39f78907569c7746eaf4b04ae0fd3cd037ef66fafbc342e56b51419d302f63a6  firmware/reference-surprise/parts/04-app.bin
+c64070ba77a4def0e14c5d9f2a0839ef8e838d2ecc1b1e2671b49b340b9441c2  firmware/reference-surprise/parts/05-software.bin
+c64070ba77a4def0e14c5d9f2a0839ef8e838d2ecc1b1e2671b49b340b9441c2  firmware/reference-surprise/Surprise_Full.bin

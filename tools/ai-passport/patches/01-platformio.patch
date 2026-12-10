@@ -1,0 +1,14 @@
+# Register the ai-passport environment in the upstream 3.1.0 tree.
+# Apply from the 3.1.0 source root with: git apply -p1 01-platformio.patch
+diff --git a/platformio.ini b/platformio.ini
+index a0c0061..6e31cf1 100644
+--- a/platformio.ini
++++ b/platformio.ini
+@@ -10,6 +10,7 @@
+ 
+ [platformio]
+ default_envs =
++	; ai-passport
+ 	; arduino-nesso-n1
+ 	; Awok-Mini
+ 	; Awok-Touch

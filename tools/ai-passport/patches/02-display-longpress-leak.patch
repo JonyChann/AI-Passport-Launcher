@@ -1,0 +1,30 @@
+# Port change for src/display.cpp
+# Apply from the 3.1.0 source root with: git apply -p1 02-display-longpress-leak.patch
+diff --git a/src/display.cpp b/src/display.cpp
+index 7bce7a9..a3617b2
+--- a/src/display.cpp
++++ b/src/display.cpp
+@@ -984,7 +984,14 @@ void drawMainMenu(std::vector<MenuOptions> &opt, int index, bool forceFullRedraw
+         return;
+     }
+     bool compactOneLine = tftHeight <= 90;
++#if defined(MAIN_MENU_GRID)
++    // Narrow panels (the AI Passport is 240 px wide) cannot fit three icon
++    // labels per row: two columns keep the names readable and give the five
++    // main items a three-row layout.
++    int cols = compactOneLine ? 5 : 2; // Number of columns based on height
++#else
+     int cols = compactOneLine ? 5 : 3; // Number of columns based on height
++#endif
+     int visibleItems = compactOneLine && size > cols ? cols : size;
+     int rows = compactOneLine ? 1 : (size + cols - 1) / cols;             // Calculate rows needed
+     int w = (tftWidth - 16) / cols;                                       // Width of each icon
+@@ -1517,6 +1524,8 @@ void loopVersions(const String &_fid) {
+                     );
+                 if (launcherMillis() - LongPressTmp > 700) { // longpress detected to exit
+                     returnToMenu = true;
++                    LongPress = false; // must not leak: a stale flag disables the
++                                       // input throttle for every later screen
+                     check(PrevPress);
+                     goto SAIR;
+                 } else goto WAITING;

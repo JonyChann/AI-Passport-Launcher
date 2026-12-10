@@ -1,11 +1,18 @@
 .pio
 .vscode
 *.bin
+!firmware/launcher/*.bin
+!firmware/launcher/legacy/*.bin
 include/webFiles.h
 checksum.sha256
 build
 node_modules
 __pycache__
-docs
 managed_components
 sdkconfig.*
+
+# AI Passport: stock/reference firmware read-backs are kept locally only.
+firmware/original/
+firmware/reference-surprise/
+
+.DS_Store

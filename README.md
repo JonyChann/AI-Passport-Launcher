@@ -1,4 +1,21 @@
-# Launcher
+# Launcher — AI Passport fork
+
+> **This fork builds the M5 Launcher for the FoloToy AI Passport** — ESP32-C3,
+> 8 MB flash, 240×320 ST7789P3, three ADC buttons, no SD card, no touch, no
+> speaker. It is upstream
+> [M5Stick-Launcher](https://github.com/bmorcelli/M5Stick-Launcher) 3.1.0 with
+> the AI Passport board files and source changes applied directly in the tree.
+>
+> - **Build:** `pio run -e ai-passport` (the `ai-passport` env is the default)
+> - **Flash:** prebuilt images are in [`firmware/launcher/`](firmware/launcher/);
+>   instructions in [`docs/PORTING.md`](docs/PORTING.md)
+> - **Hardware / pinout:** [`boards/ai-passport/connections.md`](boards/ai-passport/connections.md)
+> - **Stock firmware backup & partition analysis:**
+>   [`docs/FIRMWARE-PARTITIONS.md`](docs/FIRMWARE-PARTITIONS.md)
+>
+> Everything below is the upstream Launcher documentation and still applies to
+> the other supported boards.
+
 Application launcher for M5Stack, Lilygo, SeeedStudio, Waveshare, CYD, Marauder, and many other ESP32 devices.
 
 
