@@ -31,8 +31,17 @@
 #define CW2017_ADDR 0x63
 #define CW_REG_SOC 0x04
 
-static bool s_batt_ok = true;
-static int s_batt_value = 100;
+// The gauge sits on its own bus pins (shared with the ES8311 codec), not on the
+// generic ESP32-C3 variant's default SDA/SCL. Those defaults are GPIO8/9, which
+// this board uses for the display SPI, so Wire.begin(SDA, SCL) wired I2C to the
+// panel and every gauge read failed, pinning the icon at its 100% default.
+#define AP_I2C_SDA 10
+#define AP_I2C_SCL 7
+
+// Last valid state of charge; negative until the first successful read.
+static int s_batt_value = -1;
+// Back-off after a failed transaction: retry instead of latching the fallback.
+static uint32_t s_batt_retry_at = 0;
 
 // The ladder is read as a burst of five samples; the median kills LCD/DMA noise
 // and the four millisecond spacing lets one poll tell a settled key apart from
@@ -83,7 +92,7 @@ void _setup_gpio() {
     analogSetPinAttenuation(AP_BTN_PIN, ADC_11db);
 
     // CW2017 fuel gauge (the ES8311 codec shares this bus and stays silent here)
-    Wire.begin(SDA, SCL, 400000);
+    Wire.begin(AP_I2C_SDA, AP_I2C_SCL, 400000);
     Wire.setTimeOut(20);
 
     // keep the backlight off until the UI has drawn its first frame
@@ -99,21 +108,25 @@ void _post_setup_gpio() {}
 ** Description:   Delivers the battery value from 1-100, read from the CW2017 gauge
 ***************************************************************************************/
 int getBattery() {
-    if (!s_batt_ok) return s_batt_value;
+    const uint32_t now = launcherMillis();
+    if (now < s_batt_retry_at) return s_batt_value;
 
     uint8_t soc = 0;
+    bool ok = false;
     Wire.beginTransmission(CW2017_ADDR);
     Wire.write(CW_REG_SOC);
-    if (Wire.endTransmission(false) != 0) {
-        s_batt_ok = false; // no gauge on the bus, stop polling it
-        return s_batt_value;
+    if (Wire.endTransmission(false) == 0 && Wire.requestFrom((uint8_t)CW2017_ADDR, (uint8_t)1) == 1) {
+        soc = Wire.read();
+        ok = soc <= 100; // 0xFF: the gauge is still computing after wake/reset
     }
-    if (Wire.requestFrom((uint8_t)CW2017_ADDR, (uint8_t)1) != 1) {
-        s_batt_ok = false;
-        return s_batt_value;
+
+    if (ok) {
+        s_batt_value = soc;
+        s_batt_retry_at = 0;
+    } else {
+        // A transient bus error must not freeze the icon for the whole session.
+        s_batt_retry_at = now + 5000;
     }
-    soc = Wire.read();
-    if (soc <= 100) s_batt_value = soc; // >100 means "still computing" after wake
     return s_batt_value;
 }
 
