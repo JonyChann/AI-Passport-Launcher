@@ -84,12 +84,13 @@ it never blocks the UI.
 | --- | --- | --- | --- |
 | `nvs` | data/nvs | 0x009000 | 20 KiB |
 | `otadata` | data/ota | 0x00E000 | 8 KiB |
-| `app0` | app/ota_0 | 0x010000 | 2.5 MiB |
+| `app0` | app/factory | 0x010000 | 2.5 MiB |
 | `coredump` | data/coredump | 0x290000 | 64 KiB |
 
-The vendor image uses a single `factory` app spanning the rest of the flash
-(0x10000 + 8 323 072 B). Both layouts work; `app0` + `otadata` keeps OTA
-available, which is why the port uses it.
+The Launcher lives in the `factory` slot so the stock ESP32-C3 bootloader boots it
+by default. OTA apps are created on demand in the free space after `coredump`, and
+`otadata` selects them; the Launcher's OTA flow then migrates the running image back
+into `factory`.
 
 ## Bring-up gotchas
 
